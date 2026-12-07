@@ -1,0 +1,82 @@
+[
+  {
+    "id": "KOOMRO_REF_0001",
+    "filename": "Class Skip_Kore_Bashay.wav",
+    "title": "Class Skip Kore Bashay",
+    "bpm": 112.35,
+    "duration_seconds": 138.03,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Class Skip_Kore_Bashay.wav"
+  },
+  {
+    "id": "KOOMRO_REF_0002",
+    "filename": "Fuler_Moto.wav",
+    "title": "Fuler Moto",
+    "bpm": 129.2,
+    "duration_seconds": 225.66,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Fuler_Moto.wav"
+  },
+  {
+    "id": "KOOMRO_REF_0003",
+    "filename": "Majhraate_Mone_Pore.wav",
+    "title": "Majhraate Mone Pore",
+    "bpm": 123.05,
+    "duration_seconds": 221.84,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Majhraate_Mone_Pore.wav"
+  },
+  {
+    "id": "KOOMRO_REF_0004",
+    "filename": "Ogo_Moner_Duyare_Danriye_Theko_Na_Nandita Das.mp3",
+    "title": "Ogo Moner Duyare Danriye Theko Na Nandita Das",
+    "bpm": 123.05,
+    "duration_seconds": 196.16,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Ogo_Moner_Duyare_Danriye_Theko_Na_Nandita Das.mp3"
+  },
+  {
+    "id": "KOOMRO_REF_0005",
+    "filename": "Oi_chotto_Meyeta.mp3",
+    "title": "Oi Chotto Meyeta",
+    "bpm": 143.55,
+    "duration_seconds": 258.31,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Oi_chotto_Meyeta.mp3"
+  },
+  {
+    "id": "KOOMRO_REF_0006",
+    "filename": "Proyojon_Nei_Amar.wav",
+    "title": "Proyojon Nei Amar",
+    "bpm": 83.35,
+    "duration_seconds": 190.0,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Proyojon_Nei_Amar.wav"
+  },
+  {
+    "id": "KOOMRO_REF_0007",
+    "filename": "Shesh_Bikel.mp3",
+    "title": "Shesh Bikel",
+    "bpm": 78.3,
+    "duration_seconds": 222.12,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Shesh_Bikel.mp3"
+  },
+  {
+    "id": "KOOMRO_REF_0008",
+    "filename": "Shoorjomukhi_Ful.mp3",
+    "title": "Shoorjomukhi Ful",
+    "bpm": 89.1,
+    "duration_seconds": 226.75,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Shoorjomukhi_Ful.mp3"
+  },
+  {
+    "id": "KOOMRO_REF_0009",
+    "filename": "Song_of_Fairytopia.mp3",
+    "title": "Song Of Fairytopia",
+    "bpm": 95.7,
+    "duration_seconds": 148.0,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Song_of_Fairytopia.mp3"
+  },
+  {
+    "id": "KOOMRO_REF_0010",
+    "filename": "Tumi_Valona.mp3",
+    "title": "Tumi Valona",
+    "bpm": 123.05,
+    "duration_seconds": 220.5,
+    "filepath": "C:\\Users\\Neha\\Downloads\\Seven Method Music Risk Detector with AI\\ai_engine\\data\\raw_audio\\reference_tracks\\Tumi_Valona.mp3"
+  }
+]

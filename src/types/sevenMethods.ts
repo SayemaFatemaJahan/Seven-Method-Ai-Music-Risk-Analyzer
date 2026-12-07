@@ -15,6 +15,31 @@
 
 export type MethodId = 'method1' | 'method2' | 'method3' | 'method4' | 'method5' | 'method6' | 'method7_unified';
 
+export interface LiveBackendAnalysisResult {
+  filename: string;
+  topMatchedTrack: string;
+  matchedTrackBpm: number;
+  detectedBpm: number;
+  durationSeconds: number;
+  waveformPeaks: number[];
+  methodScores: {
+    method1: number;
+    method2: number;
+    method3: number;
+    method4: number;
+    method5: number;
+    method6: number;
+  };
+  combinedRisk: number;
+  youtubeRisk: number;
+  dspRisk: number;
+  neuralSimilarity: number;
+  youtubeFlag: boolean;
+  dspStrikeRisk: 'Low' | 'Medium' | 'High';
+  sourceMode: 'backend' | 'offline-fallback';
+  statusMessage?: string;
+}
+
 export interface MethodDescriptor {
   id: MethodId;
   methodNumber: number;

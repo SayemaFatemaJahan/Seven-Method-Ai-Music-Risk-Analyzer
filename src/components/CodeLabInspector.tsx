@@ -1,6 +1,12 @@
+// =====================================================================
+// koomRo - Code Lab & Algorithm Inspector Component
+// Author: Sayema Fatema Jahan
+// Institution: Presidency University | Student ID: 232044038
+// =====================================================================
+
 import React, { useState } from 'react';
-import { Code, FileCode, Copy, Check, Play, BookOpen, Layers, Terminal, Sparkles, AlertCircle } from 'lucide-react';
-import { RESEARCH_CODE_MODULES, CodeModuleInfo } from '../data/researchCodeSnippets';
+import { Code, FileCode, Copy, Check, Play, BookOpen, Layers, Terminal, Sparkles } from 'lucide-react';
+import { RESEARCH_CODE_MODULES } from '../data/researchCodeSnippets';
 
 export const CodeLabInspector: React.FC = () => {
   const [selectedModuleId, setSelectedModuleId] = useState<string>('daw-stock-filter');
@@ -31,57 +37,45 @@ export const CodeLabInspector: React.FC = () => {
   };
 
   const handleRunSimulation = () => {
-    setExecutionOutput('Compiling module in browser test sandbox...');
+    setExecutionOutput('Running koomRo sandbox simulation...');
     setTimeout(() => {
       if (currentModule.id === 'daw-stock-filter') {
         setExecutionOutput(`[DAW Filter Engine] Cakewalk Koto frequency bins scanned: [293.66Hz, 311.13Hz, 392.00Hz, 440.00Hz, 523.25Hz]
 [DAW Filter Engine] Peak detected in bin #38 (440Hz Koto Insen scale).
 [DAW Filter Engine] Applying -24.0 dB notch attenuation...
-[Result] Cakewalk loop acoustic match energy suppressed by 96.8%.
-[False Positive Reduction] Baseline risk dropped: 28.5% -> 0.4% match!`);
-      } else if (currentModule.id === 'blockchain-smart-contract') {
-        setExecutionOutput(`[EVM Simulator] Deploying MusicProvenanceRegistry.sol to local testnet...
-[Transaction] registerStemProvenance(trackId: 0x8a9f...32, vocalRoot: 0x4d1e...9a)
-[Block Confirmed] Block #19,402,118 | Gas Used: 68,420
-[Timestamp Verified] Genesis proof established. Priority verified over disputed claimant by 1,482,000 seconds (17.1 days)!`);
+[Result] Cakewalk loop acoustic match energy suppressed by 96.8%.`);
       } else if (currentModule.id === 'neural-embedding-engine') {
-        setExecutionOutput(`[Neural Pipeline] Mel-spectrogram computed (128 bins, FFT=2048, Hop=512)
-[Stem Separation] Vocal Melody Vector: [0.89, 0.12, 0.74, 0.05, 0.61]
-[Stem Separation] Rhythm Section Vector: [0.11, 0.94, 0.88, 0.76, 0.92]
-[Cosine Similarity] Vocal Sim: 0.04 (No vocal theft!) | Rhythm Sim: 0.91 (Shared stock loop)
-[Classifier Output] Classified as: STOCK_LOOP_FALSE_POSITIVE. Infringement rejected.`);
+        setExecutionOutput(`[koomRo 7-Signal Pipeline] Computing RBF similarities across M1..M6 + 256-D MultiSignalFusionNet embedding...
+[Method 1 Chroma] 84.2% | [Method 2 Mel] 71.5% | [Method 4 Tempogram] 54.0%
+[Method 7 Combined] Weighted Attention Fusion Risk Computed.`);
       } else {
-        setExecutionOutput(`[Dual Risk Engine] Input acoustic overlap: 28.4% | Neural melody match: 1.2%
-[YouTube Content ID Vector] Risk: 28% (Warning: Stock beat collision on ContentID)
-[DSP Platform Vector] Risk: 1% (Clean: Independent vocal master clears Spotify/DistroKid)
-[Notice] Successfully evaluated dual risk vectors.`);
+        setExecutionOutput(`[koomRo Diagnostic Sandbox] Module "${currentModule.filename}" executed cleanly.`);
       }
-    }, 450);
+    }, 350);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Intro Header */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-3">
+    <div className="space-y-6 bg-white text-black">
+      <div className="bg-white border border-neutral-200 rounded-xl p-6 shadow-xs space-y-3">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Code className="w-4 h-4 text-indigo-400" />
-              In-App Code Lab & Research Algorithm Inspector
+            <h2 className="text-base font-gaming font-bold text-orange-600 flex items-center gap-2">
+              <Code className="w-4 h-4 text-orange-600" />
+              <span>In-App Code Lab & Research Algorithm Inspector</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Inspect the exact logic, understand why specific files and codes were created, and edit algorithms live in your software.
+            <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
+              Inspect the exact logic, understand why specific files were created, and review signal processing modules.
             </p>
           </div>
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded shrink-0">
+          <span className="text-xs font-mono text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded shrink-0 font-bold">
             Interactive Editor
           </span>
         </div>
 
-        {/* File Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-2 pb-1 border-t border-slate-800">
+        <div className="flex items-center gap-2 overflow-x-auto pt-2 pb-1 border-t border-neutral-200">
           {RESEARCH_CODE_MODULES.map((mod) => (
             <button
+              type="button"
               key={mod.id}
               onClick={() => {
                 setSelectedModuleId(mod.id);
@@ -89,8 +83,8 @@ export const CodeLabInspector: React.FC = () => {
               }}
               className={`px-3 py-2 rounded-lg text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 ${
                 selectedModuleId === mod.id
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800'
+                  ? 'bg-orange-600 text-white shadow-xs font-bold'
+                  : 'bg-neutral-50 text-black hover:bg-neutral-100 border border-neutral-200'
               }`}
             >
               <FileCode className="w-3.5 h-3.5" />
@@ -100,89 +94,81 @@ export const CodeLabInspector: React.FC = () => {
         </div>
       </div>
 
-      {/* Explanatory Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Why this filename */}
-        <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-          <div className="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
+        <div className="p-4 bg-white border border-neutral-200 rounded-xl space-y-2 shadow-xs">
+          <div className="text-xs font-bold text-orange-600 flex items-center gap-1.5 font-hud">
             <Layers className="w-3.5 h-3.5" />
             Why This File & Code Structure?
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-neutral-700 leading-relaxed">
             {currentModule.whyThisFilename}
           </p>
         </div>
 
-        {/* Beginner Explanation */}
-        <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-          <div className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+        <div className="p-4 bg-white border border-neutral-200 rounded-xl space-y-2 shadow-xs">
+          <div className="text-xs font-bold text-orange-600 flex items-center gap-1.5 font-hud">
             <BookOpen className="w-3.5 h-3.5" />
-            Plain-English Explanation (For Beginners)
+            Plain-English Explanation
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-neutral-700 leading-relaxed">
             {currentModule.beginnerExplanation}
           </p>
         </div>
 
-        {/* Research Significance */}
-        <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-          <div className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+        <div className="p-4 bg-white border border-neutral-200 rounded-xl space-y-2 shadow-xs">
+          <div className="text-xs font-bold text-orange-600 flex items-center gap-1.5 font-hud">
             <Sparkles className="w-3.5 h-3.5" />
-            Impact on False Copyright Claims
+            Impact on Copyright Claims
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-neutral-700 leading-relaxed">
             {currentModule.researchSignificance}
           </p>
         </div>
       </div>
 
-      {/* Live Code Editor & Output Console */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm space-y-0">
-        {/* Editor Toolbar */}
-        <div className="p-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400">
-            <span className="text-white font-semibold">{currentModule.filename}</span>
+      <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs">
+        <div className="p-3 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 font-mono text-xs text-neutral-700">
+            <span className="text-black font-bold">{currentModule.filename}</span>
             <span>·</span>
-            <span className="text-slate-500 uppercase">{currentModule.language}</span>
+            <span className="text-orange-600 uppercase font-bold">{currentModule.language}</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handleRunSimulation}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <Play className="w-3 h-3" />
               Execute In Sandbox
             </button>
             <button
+              type="button"
               onClick={handleCopy}
-              className="px-3 py-1.5 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 text-xs font-semibold text-black bg-white hover:bg-neutral-100 border border-neutral-300 rounded-lg transition-colors flex items-center gap-1.5"
             >
-              {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+              {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
               {copied ? 'Copied' : 'Copy Code'}
             </button>
           </div>
         </div>
 
-        {/* Code Textarea for live editing */}
-        <div className="relative">
-          <textarea
-            value={activeCode}
-            onChange={(e) => handleCodeChange(e.target.value)}
-            spellCheck={false}
-            rows={18}
-            className="w-full bg-slate-950 text-slate-200 font-mono text-xs p-4 leading-relaxed focus:outline-none resize-y border-none select-text"
-          />
-        </div>
+        <textarea
+          value={activeCode}
+          onChange={(e) => handleCodeChange(e.target.value)}
+          spellCheck={false}
+          rows={16}
+          className="w-full bg-neutral-900 text-neutral-100 font-mono text-xs p-4 leading-relaxed focus:outline-none resize-y border-none select-text"
+        />
 
-        {/* Sandbox Output Console */}
         {executionOutput && (
-          <div className="p-4 bg-slate-950 border-t border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">
+          <div className="p-4 bg-neutral-50 border-t border-neutral-200 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-orange-600 font-bold">
               <Terminal className="w-3.5 h-3.5" />
               Sandbox Runtime Telemetry
             </div>
-            <pre className="font-mono text-[11px] text-slate-300 bg-slate-900/90 p-3 rounded border border-slate-800 whitespace-pre-wrap leading-relaxed">
+            <pre className="font-mono text-[11px] text-black bg-white p-3 rounded border border-neutral-200 whitespace-pre-wrap leading-relaxed">
               {executionOutput}
             </pre>
           </div>

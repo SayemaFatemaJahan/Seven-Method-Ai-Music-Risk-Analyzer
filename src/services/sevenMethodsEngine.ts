@@ -283,7 +283,7 @@ export function executeUnifiedSevenMethods(input: MethodRunnerInput): UnifiedMul
   // Multi-Signal Neural Fusion: Check if Attention Veto resolves stock DAW loop false positive
   const chromaResult = resultsByMethod['method1'];
   const mfccResult = resultsByMethod['method3'];
-  const falsePositiveVetoTriggered = input.hasCakewalkKotoLoop && input.dawFilterEnabled && (chromaResult.riskPercentage <= 5 && mfccResult.riskPercentage <= 5);
+  const falsePositiveVetoTriggered = Boolean(input.hasCakewalkKotoLoop && input.dawFilterEnabled && (chromaResult.riskPercentage <= 5 && mfccResult.riskPercentage <= 5));
 
   const overallConsensusRisk = falsePositiveVetoTriggered 
     ? 2 
